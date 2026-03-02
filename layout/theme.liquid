@@ -10,11 +10,11 @@
       2. Preload only the critical font variant (base weight)
       3. Additional variants load on-demand via @font-face
     {% endcomment %}
-    {% unless settings.type_primary_font.system? %}
+    {% unless settings.type_body_font.system? %}
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
 
       {% comment %} Preload the base font variant for initial page render {% endcomment %}
-      {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+      {{ settings.type_body_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
     {% endunless %}
 
     {% # Load and preload the critical CSS %}
@@ -22,15 +22,28 @@
 
     {% # Social, title, etc. %}
     {% render 'meta-tags' %}
+    
+    <script src="{{ 'component-slider.js' | asset_url }}" defer="defer"></script>
+    {{ 'component-slider.css' | asset_url | stylesheet_tag }}
+
+    {% if settings.animations_enabled_desktop %}
+      <script src="{{ 'animate-on-scroll.js' | asset_url }}" defer></script>
+      {{ 'animate-on-scroll.css' | asset_url | stylesheet_tag: preload: true }}
+    {% endif %}
 
     {{ content_for_header }}
+
+    {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+      <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
+      {{ 'localization-form.css' | asset_url | stylesheet_tag }}
+    {%- endif -%}
+
   </head>
 
-  <body>
+  <body class="{%- if settings.animations_enabled_desktop %} cc-animate-enabled{% endif -%}">
     {% sections 'header-group' %}
 
     {{ content_for_layout }}
-
     {% sections 'footer-group' %}
   </body>
 </html>

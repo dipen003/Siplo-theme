@@ -1,144 +1,553 @@
-{% comment %}
-  Welcome to Shopify theme development!
-{% endcomment %}
+{% assign autoplay_speed = section.settings.autoplay_speed | default: 4000 %}
 
-<div class="welcome full-width">
-  <div class="welcome-content">
-    <div>
-      <h1>Hello, World!</h1>
+<div 
+  class="theme-slider"
+  data-slider
+  data-slides-desktop="{{ section.settings.slides_desktop }}"
+  data-slides-tablet="{{ section.settings.slides_tablet }}"
+  data-slides-mobile="{{ section.settings.slides_mobile }}"
 
-      <p class="welcome-description">
-        The Skeleton theme is a minimal, carefully structured Shopify theme designed to help you quickly get started.
-        Designed with modularity, maintainability, and Shopify's best practices in mind.
-      </p>
+  data-autoplay-desktop="{{ section.settings.autoplay }}"
 
-      <p class="welcome-description">
-        Themes shape the online store experience for merchants and their customers. Build fast, flexible themes at scale
-        using Liquid, Shopify's theme templating language, along with HTML, CSS, JavaScript, and JSON.
-      </p>
+  data-show-arrows="{{ section.settings.show_arrows }}"
+  data-show-dots="{{ section.settings.show_dots }}"
+  data-autoplay-speed="{{ autoplay_speed }}"
+>
+
+  <div class="theme-slider__viewport" data-viewport>
+    <div class="theme-slider__track" data-track>
+
+      {% for block in section.blocks %}
+        <div class="theme-slider__slide" data-slide {{ block.shopify_attributes }}>
+          <div class="slider-item">
+
+            {% if block.settings.image != blank %}
+              <div class="slider-item__image">
+                <img 
+                  src="{{ block.settings.image | image_url: width: 1200 }}" 
+                  alt="{{ block.settings.heading | escape }}"
+                  loading="lazy"
+                >
+              </div>
+            {% endif %}
+
+            {% if block.settings.heading != blank %}
+              <div class="slider-item__content">
+                <h3>{{ block.settings.heading }}</h3>
+
+                {% if block.settings.link != blank %}
+                  <a href="{{ block.settings.link }}" class="slider-item__link">
+                    View More
+                  </a>
+                {% endif %}
+              </div>
+            {% endif %}
+
+          </div>
+        </div>
+      {% endfor %}
+
     </div>
-    <div class="icon">
-      <img src="{{ 'shoppy-x-ray.svg' | asset_url }}" width="300" height="300">
-    </div>
   </div>
+
+  {% if section.settings.show_arrows %}
+    <button class="theme-slider__arrow prev" data-prev>‹</button>
+    <button class="theme-slider__arrow next" data-next>›</button>
+  {% endif %}
+
+  {% if section.settings.show_dots %}
+    <div class="theme-slider__dots" data-dots></div>
+  {% endif %}
+
 </div>
-
-<div class="highlights">
-  <div class="highlight">
-    <h3>Key Concepts</h3>
-    <p class="highlight-description">
-      Shopify themes are a package of template files, building blocks, and supporting assets. Use these building blocks
-      to create modular, customizable themes.
-    </p>
-    <p>{{ 'Learn more about key concepts' | link_to: 'https://shopify.dev/docs/storefronts/themes/architecture' }}</p>
-  </div>
-
-  <div class="highlight">
-    <h3>Liquid</h3>
-    <p class="highlight-description">
-      The Liquid templating language is the backbone of Shopify themes, and is used to load dynamic content on
-      storefronts. Extend Liquid objects to store and present custom data using metafields.
-    </p>
-    <p>{{ 'View the Liquid reference' | link_to: 'https://shopify.dev/docs/api/liquid' }}</p>
-  </div>
-
-  <div class="highlight">
-    <h3>Best Practices</h3>
-    <p class="highlight-description">
-      To optimize your theme development experience, Shopify has established a set of best practices that you can refer
-      to when developing your theme and setting up your toolchains and processes.
-    </p>
-    <p>{{ 'Follow best practices' | link_to: 'https://shopify.dev/docs/storefronts/themes/best-practices' }}</p>
-  </div>
-</div>
-
-{% stylesheet %}
-  .welcome {
-    display: grid;
-    grid-template-columns: var(--content-grid);
-    background-color: #f6f6f7;
-    padding: 72px 0;
-  }
-
-  .welcome-content {
-    grid-column: 2;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    width: 100%;
-    padding: 0 24px;
-  }
-
-  .welcome-description {
-    max-width: 80ch;
-    line-height: 1.4;
-    margin-top: 1.5rem;
-  }
-
-  .icon {
-    width: 300px;
-  }
-
-  .highlights {
-    display: grid;
-    gap: 2rem;
-    grid-template-columns: repeat(3, 1fr);
-    margin-top: 50px;
-  }
-
-  @media (max-width: 1100px) {
-    .highlights {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .highlight {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: 24px;
-    border-radius: 8px;
-    background-color: #eef3ff;
-    color: rgb(92, 95, 98);
-    line-height: 1.4;
-  }
-
-  .highlight > * + * {
-    margin-top: 1rem;
-  }
-
-  .highlight h3 {
-    font-size: 1rem;
-    color: rgb(32, 34, 35);
-  }
-
-  .highlight-description {
-    flex: 1 1;
-  }
-
-  .highlight a {
-    display: flex;
-    width: fit-content;
-    background-color: rgb(250, 251, 251);
-    box-shadow: rgba(0, 0, 0, 0.2) 0px -3px 0px 0px inset, rgba(255, 255, 255, 0.9) 0px 2px 0px 0px inset;
-    border: 1px solid rgb(140, 145, 150);
-    border-radius: 4px;
-    color: rgb(92, 95, 98);
-    padding: 3px 10px 5px;
-    text-decoration: none;
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
-  "name": "Hello World",
-  "settings": [],
+  "name": "Custom Slider",
+  "settings": [
+    {
+      "type": "range",
+      "id": "slides_desktop",
+      "label": "Slides per view (Desktop)",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "slides_tablet",
+      "label": "Slides per view (Tablet)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "slides_mobile",
+      "label": "Slides per view (Mobile)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show arrows",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Show dots",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay speed (ms)",
+      "min": 2000,
+      "max": 8000,
+      "step": 500,
+      "default": 4000
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Slide image"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
   "presets": [
     {
-      "name": "Hello World Template",
-      "category": "Demo"
+      "name": "Custom Slider",
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide" },
+        { "type": "slide" }
+      ]
     }
   ]
 }
 {% endschema %}
+<script>
+class ThemeSlider {
+  constructor(element) {
+    this.el = element;
+    this.viewport = this.el.querySelector("[data-viewport]");
+    this.track = this.el.querySelector("[data-track]");
+    this.slides = Array.from(this.el.querySelectorAll("[data-slide]"));
+
+    this.prevBtn = this.el.querySelector("[data-prev]");
+    this.nextBtn = this.el.querySelector("[data-next]");
+    this.dotsContainer = this.el.querySelector("[data-dots]");
+
+    this.settings = this.getSettings();
+
+    this.current = 0;
+    this.slidesPerView = 1;
+    this.maxIndex = 0;
+    this.autoplayInterval = null;
+
+    this.init();
+  }
+
+  getSettings() {
+    return {
+      slidesDesktop: parseInt(this.el.dataset.slidesDesktop) || 4,
+      slidesTablet: parseInt(this.el.dataset.slidesTablet) || 2,
+      slidesMobile: parseInt(this.el.dataset.slidesMobile) || 1,
+
+      autoplayDesktop: this.el.dataset.autoplayDesktop === "true",
+      autoplayTablet: this.el.dataset.autoplayTablet === "true",
+      autoplayMobile: this.el.dataset.autoplayMobile === "true",
+
+      showArrows: this.el.dataset.showArrows === "true",
+      showDots: this.el.dataset.showDots === "true",
+
+      autoplaySpeed: parseInt(this.el.dataset.autoplaySpeed) || 4000
+    };
+  }
+
+  init() {
+    this.applyClasses();
+    this.applyVisibility();
+    this.updateSlidesPerView();
+    this.createDots();
+    this.update(true);
+    this.attachEvents();
+    this.initAutoplay();
+  }
+
+  applyClasses() {
+    this.el.classList.add(`slides-desktop-${this.settings.slidesDesktop}`);
+    this.el.classList.add(`slides-tablet-${this.settings.slidesTablet}`);
+    this.el.classList.add(`slides-mobile-${this.settings.slidesMobile}`);
+  }
+
+  applyVisibility() {
+    if (!this.settings.showArrows) {
+      this.prevBtn?.remove();
+      this.nextBtn?.remove();
+    }
+    if (!this.settings.showDots) {
+      this.dotsContainer?.remove();
+    }
+  }
+
+  getDevice() {
+    const width = window.innerWidth;
+    if (width < 768) return "mobile";
+    if (width < 1024) return "tablet";
+    return "desktop";
+  }
+
+  updateSlidesPerView() {
+    const device = this.getDevice();
+
+    if (device === "mobile") this.slidesPerView = this.settings.slidesMobile;
+    else if (device === "tablet") this.slidesPerView = this.settings.slidesTablet;
+    else this.slidesPerView = this.settings.slidesDesktop;
+
+    this.maxIndex = Math.max(
+      0,
+      this.slides.length - this.slidesPerView
+    );
+
+    if (this.current > this.maxIndex) {
+      this.current = this.maxIndex;
+    }
+  }
+
+  slideWidth() {
+    return this.viewport.offsetWidth / this.slidesPerView;
+  }
+
+  update(skipAnimation = false) {
+    const translate = -this.current * this.slideWidth();
+
+    this.track.style.transition = skipAnimation
+      ? "none"
+      : "transform 0.6s cubic-bezier(0.22,1,0.36,1)";
+
+    this.track.style.transform =
+      `translate3d(${translate}px,0,0)`;
+
+    this.updateArrows();
+    this.updateDots();
+  }
+
+  updateArrows() {
+    if (!this.settings.showArrows) return;
+    if (this.prevBtn) this.prevBtn.disabled = this.current === 0;
+    if (this.nextBtn) this.nextBtn.disabled = this.current === this.maxIndex;
+  }
+
+  createDots() {
+    if (!this.settings.showDots || !this.dotsContainer) return;
+
+    this.dotsContainer.innerHTML = "";
+
+    for (let i = 0; i <= this.maxIndex; i++) {
+      const dot = document.createElement("button");
+      dot.type = "button";
+
+      dot.addEventListener("click", () => {
+        this.current = i;
+        this.update();
+      });
+
+      this.dotsContainer.appendChild(dot);
+    }
+  }
+
+  updateDots() {
+    if (!this.settings.showDots || !this.dotsContainer) return;
+
+    Array.from(this.dotsContainer.children).forEach((dot, i) => {
+      dot.classList.toggle("active", i === this.current);
+    });
+  }
+
+  next() {
+    if (this.current < this.maxIndex) {
+      this.current++;
+      this.update();
+    }
+  }
+
+  prev() {
+    if (this.current > 0) {
+      this.current--;
+      this.update();
+    }
+  }
+
+  initDrag() {
+    let startX = 0;
+    let currentTranslate = 0;
+    let baseTranslate = 0;
+    let isDragging = false;
+
+    const setTranslate = (value) => {
+      this.track.style.transform = `translate3d(${value}px,0,0)`;
+    };
+
+    const pointerDown = (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+
+      isDragging = true;
+      startX = e.clientX;
+
+      baseTranslate = -this.current * this.slideWidth();
+      currentTranslate = baseTranslate;
+
+      this.track.style.transition = "none";
+      clearInterval(this.autoplayInterval);
+    };
+
+    const pointerMove = (e) => {
+      if (!isDragging) return;
+
+      let diff = e.clientX - startX;
+
+      const maxMove = this.slideWidth();
+      if (diff > maxMove) diff = maxMove;
+      if (diff < -maxMove) diff = -maxMove;
+
+      currentTranslate = baseTranslate + diff;
+
+      const maxIndexTranslate = -this.maxIndex * this.slideWidth();
+
+      if (currentTranslate > 0) {
+        currentTranslate *= 0.3;
+      }
+
+      if (currentTranslate < maxIndexTranslate) {
+        currentTranslate =
+          maxIndexTranslate +
+          (currentTranslate - maxIndexTranslate) * 0.3;
+      }
+
+      setTranslate(currentTranslate);
+    };
+
+    const pointerUp = () => {
+      if (!isDragging) return;
+      isDragging = false;
+
+      const movedBy = currentTranslate - baseTranslate;
+      const threshold = this.slideWidth() * 0.25;
+
+      if (movedBy < -threshold && this.current < this.maxIndex) {
+        this.current++;
+      } else if (movedBy > threshold && this.current > 0) {
+        this.current--;
+      }
+
+      this.update();
+
+      if (this.isAutoplayEnabled()) {
+        this.initAutoplay();
+      }
+    };
+
+    this.viewport.addEventListener("pointerdown", pointerDown);
+    this.viewport.addEventListener("pointermove", pointerMove);
+    this.viewport.addEventListener("pointerup", pointerUp);
+    this.viewport.addEventListener("pointercancel", pointerUp);
+    this.viewport.addEventListener("pointerleave", pointerUp);
+  }
+
+  isAutoplayEnabled() {
+    const device = this.getDevice();
+    if (device === "mobile") return this.settings.autoplayMobile;
+    if (device === "tablet") return this.settings.autoplayTablet;
+    return this.settings.autoplayDesktop;
+  }
+
+  initAutoplay() {
+    if (!this.isAutoplayEnabled()) return;
+
+    clearInterval(this.autoplayInterval);
+
+    this.autoplayInterval = setInterval(() => {
+      if (this.current < this.maxIndex) this.next();
+      else {
+        this.current = 0;
+        this.update();
+      }
+    }, this.settings.autoplaySpeed);
+
+    this.el.addEventListener("mouseenter", () => {
+      clearInterval(this.autoplayInterval);
+    });
+
+    this.el.addEventListener("mouseleave", () => {
+      this.initAutoplay();
+    });
+  }
+
+  attachEvents() {
+    this.prevBtn?.addEventListener("click", () => this.prev());
+    this.nextBtn?.addEventListener("click", () => this.next());
+
+    window.addEventListener("resize", () => {
+      this.updateSlidesPerView();
+      this.createDots();
+      this.update(true);
+    });
+
+    this.initDrag();
+  }
+}
+
+function initThemeSliders() {
+  document.querySelectorAll("[data-slider]").forEach((el) => {
+    if (!el.sliderInstance) {
+      el.sliderInstance = new ThemeSlider(el);
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", initThemeSliders);
+document.addEventListener("shopify:section:load", initThemeSliders);
+</script>
+<style>
+/* ================================
+   THEME SLIDER CORE
+================================ */
+
+.theme-slider {
+  position: relative;
+}
+
+/* Viewport */
+.theme-slider__viewport {
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.theme-slider__viewport:active {
+  cursor: grabbing;
+}
+
+/* Track */
+.theme-slider__track {
+  display: flex;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Slide */
+.theme-slider__slide {
+  flex: 0 0 100%;
+}
+
+/* Prevent image drag */
+.theme-slider__slide img {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ================================
+   RESPONSIVE SLIDES PER VIEW
+================================ */
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .slides-desktop-1 .theme-slider__slide { flex: 0 0 100%; }
+  .slides-desktop-2 .theme-slider__slide { flex: 0 0 50%; }
+  .slides-desktop-3 .theme-slider__slide { flex: 0 0 33.3333%; }
+  .slides-desktop-4 .theme-slider__slide { flex: 0 0 25%; }
+  .slides-desktop-5 .theme-slider__slide { flex: 0 0 20%; }
+  .slides-desktop-6 .theme-slider__slide { flex: 0 0 16.6666%; }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .slides-tablet-1 .theme-slider__slide { flex: 0 0 100%; }
+  .slides-tablet-2 .theme-slider__slide { flex: 0 0 50%; }
+  .slides-tablet-3 .theme-slider__slide { flex: 0 0 33.3333%; }
+  .slides-tablet-4 .theme-slider__slide { flex: 0 0 25%; }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .slides-mobile-1 .theme-slider__slide { flex: 0 0 100%; }
+  .slides-mobile-2 .theme-slider__slide { flex: 0 0 50%; }
+  .slides-mobile-3 .theme-slider__slide { flex: 0 0 33.3333%; }
+  .slides-mobile-4 .theme-slider__slide { flex: 0 0 25%; }
+}
+
+/* ================================
+   ARROWS
+================================ */
+
+.theme-slider__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  cursor: pointer;
+}
+
+.theme-slider__arrow.prev {
+  left: 10px;
+}
+
+.theme-slider__arrow.next {
+  right: 10px;
+}
+
+/* ================================
+   DOTS
+================================ */
+
+.theme-slider__dots {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.theme-slider__dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #ccc;
+  margin: 0 5px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.theme-slider__dots button.active {
+  background: #000;
+}
+</style>

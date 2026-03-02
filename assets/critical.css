@@ -30,18 +30,34 @@ svg {
 input,
 textarea,
 select {
-  font: inherit;
-  border-radius: var(--style-border-radius-inputs);
+  border: var(--input-border-width) solid;
+  border-color: var(--input-border-color);
+  border-radius: var(--input-border-radius);
+  background-color: var(--input-background);
+  color: var(--input-text-color);
+  padding-block: var(--input-padding-block);
+  padding-inline: var(--input-padding-inline);
 }
 
-select {
-  background-color: var(--color-background);
-  color: currentcolor;
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--input-focus-border-color);
 }
 
-dialog {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: var(--input-border-width) solid var(--input-focus-border-color);
+}
+
+a {
+  text-decoration: none;
+  color: var(--link-color);
+}
+a:hover {
+  color: var(--link-hover-color);
 }
 
 p {
@@ -73,45 +89,184 @@ p:empty {
 
 /** Theme styles below */
 body {
-  font-family: var(--font-primary--family);
-  background-color: var(--color-background);
-  color: var(--color-foreground);
+  font-family: var(--font-body--family);
+  color: var(--body-text-color);
+  font-size: calc(var(--font-body-scale) * 1.5rem);
+  line-height: 1.3;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+.h0,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5 {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  text-transform: var(--heading-text-transform);
+  color: var(--heading-text-color);
 }
 
-/** Section layout utilities */
-
-/**
- * Setup a grid that enables both full-width and constrained layouts
- * depending on the class of the child elements.
- *
- * By default, a minimum content margin is set on the left and right
- * sides of the section and the content is centered in the viewport to
- * not exceed the maximum page width.
- *
- * When a child element is given the `full-width` class, it will span
- * the entire viewport.
- */
-.shopify-section {
-  --content-width: min(
-    calc(var(--page-width) - var(--page-margin) * 2),
-    calc(100% - var(--page-margin) * 2)
-  );
-  --content-margin: minmax(var(--page-margin), 1fr);
-  --content-grid: var(--content-margin) var(--content-width) var(--content-margin);
-
-  /* This is required to make <img> elements work as background images */
-  position: relative;
-  grid-template-columns: var(--content-grid);
-  display: grid;
-  width: 100%;
+h1,
+.h1 {
+  font-size: calc(var(--font-heading-scale) * 3rem);
+  line-height: calc(1.3 / max(1, var(--font-heading-scale)));
 }
 
-/* Child elements, by default, are constrained to the central column of the grid. */
-.shopify-section > * {
-  grid-column: 2;
+@media only screen and (min-width: 750px) {
+  h1,
+  .h1 {
+    font-size: calc(var(--font-heading-scale) * 3.5rem);
+    line-height: calc(1.286 / max(1, var(--font-heading-scale)));
+  }
 }
 
-/* Child elements that use the full-width utility class span the entire viewport. */
-.shopify-section > .full-width {
-  grid-column: 1 / -1;
+h2,
+.h2 {
+  font-size: calc(var(--font-heading-scale) * 2.5rem);
+}
+
+@media only screen and (min-width: 750px) {
+  h2,
+  .h2 {
+    font-size: calc(var(--font-heading-scale) * 2.5rem);
+    line-height: calc(1.275 / max(1, var(--font-heading-scale)));
+  }
+}
+
+h3,
+.h3 {
+  font-size: calc(var(--font-heading-scale) * 2rem);
+}
+
+@media only screen and (min-width: 750px) {
+  h3,
+  .h3 {
+    font-size: calc(var(--font-heading-scale) * 2rem);
+    line-height: calc(1.281 / max(1, var(--font-heading-scale)));
+  }
+}
+
+h4,
+.h4 {
+  font-size: calc(var(--font-heading-scale) * 1.5rem);
+  line-height: calc(1.292 / max(1, var(--font-heading-scale)));
+}
+
+h5,
+.h5 {
+  font-size: calc(var(--font-heading-scale) * 1.2rem);
+}
+
+@media only screen and (min-width: 750px) {
+  h5,
+  .h5 {
+    font-size: calc(var(--font-heading-scale) * 1.25rem);
+    line-height: calc(1.3 / max(1, var(--font-heading-scale)));
+  }
+}
+
+/* Conatiner */
+.page-width {
+  max-width: var(--page-width);
+  padding-inline: var(--page-padding);
+  margin: 0 auto; 
+}
+
+/* Button */
+@media (min-width: 768px){
+  button,
+  .button {
+    padding-block: var(--button-padding-block-desktop);
+    padding-inline: var(--button-padding-inline-desktop);
+  }
+}
+button,
+.button {
+  font-family: var(--font-button--family);
+  font-style: var(--font-button--style);
+  font-weight: var(--font-button--weight);
+  font-size: var(--button-text-size);
+  line-height: var(--button-line-height);
+  border: var(--button-border-width) solid;
+  border-radius: var(--button-border-radius);
+  text-transform: var(--button-text-transform);  
+  padding-block: var(--button-padding-block-mobile);
+  padding-inline: var(--button-padding-inline-mobile);
+  transition: background-color .1s, color .1s, border-color .1s, opacity .1s;
+  display: inline-block;
+  height: auto;
+}
+
+.button-primary {
+  background-color: var(--primary-button-bg);
+  color: var(--primary-button-text);
+}
+
+.button-primary:hover{
+  background-color: var(--primary--button-bg-hover);
+  border-color: var(--primary-button-text-hover);
+  color: var(--primary-button-text-hover);
+}
+
+.button-secondary {
+  background-color: var(--secondary-button-bg);
+  color: var(--secondary-button-text);
+}
+
+.button-secondary:hover{
+  background-color: var(--secondary--button-bg-hover);
+  border-color: var(--secondary-button-text-hover);
+  color: var(--secondary-button-text-hover);
+}
+
+/* Section layout utilities */
+.shopify + .shopify {
+  margin-top: var(--spacing-sections-mobile);
+}
+
+@media screen and (min-width: 750px) {
+  .shopify + .shopify {
+    margin-top: var(--spacing-sections-desktop);
+  }
+}
+/* component-grid */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+  padding: 0;
+  list-style: none;
+  column-gap: var(--grid-mobile-horizontal-spacing);
+  row-gap: var(--grid-mobile-vertical-spacing);
+}
+@media screen and (min-width: 750px) {
+  .grid {
+    column-gap: var(--grid-desktop-horizontal-spacing);
+    row-gap: var(--grid-desktop-vertical-spacing);
+  }
+}
+.grid:last-child {
+  margin-bottom: 0;
+}
+
+.cc-animate-enabled .shopify-section {
+  overflow: initial;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  word-wrap: normal !important;
 }

@@ -1,0 +1,17 @@
+.announcement-bar__grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.announcement-bar__grid .announcement-bar, .announcement-bar__grid .theme-slider {
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.announcement-bar__grid .localization-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}

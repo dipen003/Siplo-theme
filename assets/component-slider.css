@@ -1,0 +1,111 @@
+/* ================================
+   THEME SLIDER CORE
+================================ */
+
+.theme-slider {
+  position: relative;
+}
+
+/* Viewport */
+.theme-slider__viewport {
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.theme-slider__viewport:active {
+  cursor: grabbing;
+}
+
+/* Track */
+.theme-slider__track {
+  display: flex;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Slide */
+.theme-slider__slide {
+  flex: 0 0 100%;
+}
+
+/* Prevent image drag */
+.theme-slider__slide img {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ================================
+   RESPONSIVE SLIDES PER VIEW
+================================ */
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .slides-desktop-1 .theme-slider__slide { flex: 0 0 100%; }
+  .slides-desktop-2 .theme-slider__slide { flex: 0 0 50%; }
+  .slides-desktop-3 .theme-slider__slide { flex: 0 0 33.3333%; }
+  .slides-desktop-4 .theme-slider__slide { flex: 0 0 25%; }
+  .slides-desktop-5 .theme-slider__slide { flex: 0 0 20%; }
+  .slides-desktop-6 .theme-slider__slide { flex: 0 0 16.6666%; }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .slides-tablet-1 .theme-slider__slide { flex: 0 0 100%; }
+  .slides-tablet-2 .theme-slider__slide { flex: 0 0 50%; }
+  .slides-tablet-3 .theme-slider__slide { flex: 0 0 33.3333%; }
+  .slides-tablet-4 .theme-slider__slide { flex: 0 0 25%; }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .slides-mobile-1 .theme-slider__slide { flex: 0 0 100%; }
+  .slides-mobile-2 .theme-slider__slide { flex: 0 0 50%; }
+  .slides-mobile-3 .theme-slider__slide { flex: 0 0 33.3333%; }
+  .slides-mobile-4 .theme-slider__slide { flex: 0 0 25%; }
+}
+
+/* ================================
+   ARROWS
+================================ */
+
+.theme-slider__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  cursor: pointer;
+}
+
+.theme-slider__arrow.prev {
+  left: 10px;
+}
+
+.theme-slider__arrow.next {
+  right: 10px;
+}
+
+/* ================================
+   DOTS
+================================ */
+
+.theme-slider__dots {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.theme-slider__dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #ccc;
+  margin: 0 5px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.theme-slider__dots button.active {
+  background: #000;
+}

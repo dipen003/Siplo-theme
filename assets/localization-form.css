@@ -1,0 +1,13 @@
+.localization-form__select {
+    background-color: transparent;
+    padding: 0;
+    border: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.country-flag-wrapper {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
